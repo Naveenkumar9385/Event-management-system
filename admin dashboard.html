@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="admin-body">
+
+<header class="admin-navbar">
+
+    <div class="logo">
+        CampusEvents
+    </div>
+
+    <div class="admin-user">
+
+        <span>
+            👤 Administrator
+        </span>
+
+        <button onclick="adminLogout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="admin-page">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <span>
+                ADMIN PANEL
+            </span>
+
+            <h1>
+                Dashboard
+            </h1>
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="openEventModal()">
+
+            + Add Event
+
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <section class="dashboard-stats">
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div>
+
+                <h2 id="adminTotalEvents">
+                    0
+                </h2>
+
+                <p>
+                    Total Events
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <div>
+
+                <h2 id="adminTotalRegistrations">
+                    0
+                </h2>
+
+                <p>
+                    Registrations
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                💺
+            </div>
+
+            <div>
+
+                <h2 id="adminTotalSeats">
+                    0
+                </h2>
+
+                <p>
+                    Available Seats
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENT MANAGEMENT -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <h2>
+                    Manage Events
+                </h2>
+
+                <p>
+                    Add, edit or delete events.
+                </p>
+
+            </div>
+
+            <input
+                type="text"
+                id="adminEventSearch"
+                placeholder="Search events...">
+
+        </div>
+
+
+        <div id="adminEventList"
+             class="admin-event-list">
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATIONS -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <h2>
+                    Student Registrations
+                </h2>
+
+                <p>
+                    View all student registrations.
+                </p>
+
+            </div>
+
+            <input
+                type="text"
+                id="registrationSearch"
+                placeholder="Search student...">
+
+        </div>
+
+
+        <div id="registrationList">
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- EVENT MODAL -->
+
+<div id="eventModal"
+     class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Add Event
+            </h2>
+
+            <button onclick="closeEventModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="eventForm">
+
+            <input
+                type="hidden"
+                id="editEventId">
+
+
+            <div class="form-group">
+
+                <label>
+                    Event Name *
+                </label>
+
+                <input
+                    type="text"
+                    id="eventName"
+                    placeholder="Event name"
+                    required>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Time *
+                    </label>
+
+                    <input
+                        type="time"
+                        id="eventTime"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Category *
+                </label>
+
+                <select id="eventCategory"
+                        required>
+
+                    <option value="technical">
+                        Technical
+                    </option>
+
+                    <option value="cultural">
+                        Cultural
+                    </option>
+
+                    <option value="sports">
+                        Sports
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Venue *
+                </label>
+
+                <input
+                    type="text"
+                    id="eventVenue"
+                    placeholder="Event venue"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Maximum Seats *
+                </label>
+
+                <input
+                    type="number"
+                    id="eventSeats"
+                    min="1"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description *
+                </label>
+
+                <textarea
+                    id="eventDescription"
+                    placeholder="Event description"
+                    required>
+                </textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeEventModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Save Event
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

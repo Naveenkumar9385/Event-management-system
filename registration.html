@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        CampusEvents
+    </a>
+
+    <button class="menu-btn"
+            onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav id="navMenu">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="events.html">
+            Events
+        </a>
+
+        <a href="registration.html"
+           class="active">
+            Student Registration
+        </a>
+
+        <a href="admin-login.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="page-container">
+
+<section class="registration-wrapper">
+
+    <div class="registration-header">
+
+        <span>JOIN AN EVENT</span>
+
+        <h1>Student Registration</h1>
+
+        <p>
+            Fill in your details and register
+            for your favourite college event.
+        </p>
+
+    </div>
+
+
+    <form id="registrationForm"
+          class="registration-form">
+
+        <div class="form-section">
+
+            <h2>Student Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Register Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerNumber"
+                        placeholder="Enter register number"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        placeholder="student@example.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="Enter phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Department *
+                    </label>
+
+                    <select id="department"
+                            required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option>
+                            Computer Science
+                        </option>
+
+                        <option>
+                            Information Technology
+                        </option>
+
+                        <option>
+                            Electronics
+                        </option>
+
+                        <option>
+                            Electrical
+                        </option>
+
+                        <option>
+                            Mechanical
+                        </option>
+
+                        <option>
+                            Civil
+                        </option>
+
+                        <option>
+                            Chemical
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Year *
+                    </label>
+
+                    <select id="year"
+                            required>
+
+                        <option value="">
+                            Select Year
+                        </option>
+
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-section">
+
+            <h2>Event Selection</h2>
+
+            <div class="form-group">
+
+                <label>
+                    Select Event *
+                </label>
+
+                <select id="eventSelect"
+                        required>
+
+                    <option value="">
+                        Loading events...
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div id="selectedEventInfo"
+                 class="selected-event-info">
+            </div>
+
+        </div>
+
+
+        <button type="submit"
+                class="btn submit-btn">
+
+            Complete Registration
+
+        </button>
+
+    </form>
+
+
+    <div id="successMessage"
+         class="success-message hidden">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>
+            Registration Successful!
+        </h2>
+
+        <p id="successDetails"></p>
+
+        <a href="events.html"
+           class="btn">
+            Explore More Events
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 CampusEvents
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

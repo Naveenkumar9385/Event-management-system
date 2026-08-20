@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Events</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        CampusEvents
+    </a>
+
+    <button class="menu-btn"
+            onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav id="navMenu">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="events.html"
+           class="active">
+            Events
+        </a>
+
+        <a href="registration.html">
+            Student Registration
+        </a>
+
+        <a href="admin login.html">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="page-container">
+
+    <section class="page-heading">
+
+        <span>EXPLORE</span>
+
+        <h1>Upcoming Events</h1>
+
+        <p>
+            Find an event that interests you
+            and register directly.
+        </p>
+
+    </section>
+
+
+    <div class="event-controls">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="eventSearch"
+                placeholder="Search events...">
+
+        </div>
+
+        <select id="eventFilter">
+
+            <option value="all">
+                All Events
+            </option>
+
+            <option value="technical">
+                Technical
+            </option>
+
+            <option value="cultural">
+                Cultural
+            </option>
+
+            <option value="sports">
+                Sports
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <section id="eventContainer"
+             class="event-grid">
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 CampusEvents
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
